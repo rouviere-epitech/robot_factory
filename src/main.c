@@ -1,0 +1,15 @@
+/*
+** EPITECH PROJECT, 2026
+** G-CPE-200-MPL-2-1-robotfactory-2
+** File description:
+** main
+*/
+
+#include "my.h"
+
+int main(int argc, char **argv)
+{
+    if (argc == 2 && strcmp(argv[1], "-h") == 0)
+        return print_usage();
+    return SUCCESS;
+}
