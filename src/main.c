@@ -9,7 +9,7 @@
 
 int main(int argc, char **argv)
 {
-    if (argc == 2 && strcmp(argv[1], "-h") == 0)
+    if (argc == 2 && my_strcmp(argv[1], "-h") == 0)
         return print_usage();
-    return SUCCESS;
+    return ERROR;
 }
