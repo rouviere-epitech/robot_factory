@@ -7,6 +7,7 @@
 
 #include "main.h"
 #include "utils/utils.h"
+#include "lexer.h"
 #include <unistd.h>
 #include <stdlib.h>
 
@@ -26,6 +27,10 @@ status_t parse_file(const char *filepath)
         return ERROR;
     }
     close(fd);
+    if (lexer_run(filepath) == ERROR) {
+        free(buffer);
+        return ERROR;
+    }
     free(buffer);
     return SUCCESS;
 }

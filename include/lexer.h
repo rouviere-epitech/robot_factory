@@ -6,6 +6,7 @@
 */
 #ifndef LEXER_H_
     #define LEXER_H_
+    #include "utils/array.h"
 
 typedef enum token_type_e {
     TOK_INSTRUCTION,
@@ -37,8 +38,23 @@ typedef enum instruction_type_e {
 
 typedef struct token_s {
     token_type_t type;
-    instruction_type_t instruction_type; // only valid if type == TOK_INSTRUCTION
+    instruction_type_t instruction_type;
     char *value;
 } token_t;
+
+typedef struct lexer_s {
+    char *input;
+    array_t *tokens;
+    size_t pos;
+} lexer_t;
+
+token_t *token_create(token_type_t type, char *value);
+void token_destroy(token_t *token);
+
+lexer_t *lexer_create(const char *input);
+void lexer_destroy(lexer_t *lexer);
+
+status_t lexer_run(const char *filepath);
+status_t lexer_tokenize(lexer_t *lexer);
 
 #endif /* !LEXER_H_ */
