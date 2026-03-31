@@ -2,3 +2,5 @@
 *.o
 robot-factory
 /champions
+lib/
+compile_commands.json

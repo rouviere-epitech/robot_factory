@@ -4,10 +4,10 @@
 ** File description:
 ** print_usage
 */
+#include "main.h"
+#include "utils.h"
 
-#include "my.h"
-
-int print_usage(void)
+status_t print_usage(void)
 {
     if (my_putstr("USAGE\n") == ERROR)
         return ERROR;
@@ -15,11 +15,11 @@ int print_usage(void)
         return ERROR;
     if (my_putstr("DESCRIPTION\n") == ERROR)
         return ERROR;
-    if (my_putstr("file_name file in assembly language to be converted into")
-        == ERROR)
+    if (my_putstr("file_name file in assembly language to be converted into") ==
+        ERROR)
         return ERROR;
-    if (my_putstr(" file_name.cor, an executable in the Virtual Machine.\n")
-        == ERROR)
+    if (my_putstr(" file_name.cor, an executable in the Virtual Machine.\n") ==
+        ERROR)
         return ERROR;
     return SUCCESS;
 }

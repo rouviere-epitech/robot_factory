@@ -4,17 +4,19 @@
 ## File description:
 ## Create a makefile
 ##
-
 NAME = robot-factory
 
-CC	=	epiclang
+CC = epiclang
 CFLAGS = -W -Wall -Wextra -Iinclude
 
-SRC = $(shell find -name '*.c')
+SRC = $(shell find src -type f -name "*.c")
 
-OBJ = 	$(SRC:.c=.o)
+OBJ = $(SRC:.c=.o)
 
-all:	$(NAME)
+all: $(NAME)
+
+%.o: %.c
+	$(CC) -c $(CFLAGS) $< -o $@
 
 $(NAME): $(OBJ)
 	$(CC) -o $@ $(OBJ)
@@ -22,12 +24,9 @@ $(NAME): $(OBJ)
 clean:
 	$(RM) $(OBJ)
 
-fclean:		clean
+fclean: clean
 	$(RM) $(NAME)
 
-re:		fclean all
-
-%.o: %.c
-	$(CC) -c $(CFLAGS) $< -o $@
+re: fclean all
 
 .PHONY: all clean fclean re
