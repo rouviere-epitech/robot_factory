@@ -10,7 +10,7 @@
 #include <unistd.h>
 #include <stdlib.h>
 
-int parse_file(const char *filepath)
+status_t parse_file(const char *filepath)
 {
     int fd = -1;
     char *buffer = NULL;
