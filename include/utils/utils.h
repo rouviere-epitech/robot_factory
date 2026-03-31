@@ -11,5 +11,6 @@
 size_t my_strlen(const char *str);
 int my_putstr(const char *str);
 int my_strcmp(char *s1, char *s2);
+int open_file(const char *filename);
 
 #endif /* !UTILS_H_ */
