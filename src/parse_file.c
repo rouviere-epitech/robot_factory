@@ -8,16 +8,24 @@
 #include "main.h"
 #include "utils/utils.h"
 #include <unistd.h>
+#include <stdlib.h>
 
 int parse_file(const char *filepath)
 {
     int fd = -1;
+    char *buffer = NULL;
 
     if (!filepath)
         return ERROR;
     fd = open_file(filepath);
     if (fd == -1)
         return ERROR;
+    buffer = read_file(fd);
+    if (!buffer) {
+        close(fd);
+        return ERROR;
+    }
     close(fd);
+    free(buffer);
     return SUCCESS;
 }
