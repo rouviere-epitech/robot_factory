@@ -5,7 +5,7 @@
 ** print_usage
 */
 #include "main.h"
-#include "utils.h"
+#include "utils/utils.h"
 
 status_t print_usage(void)
 {

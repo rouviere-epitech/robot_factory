@@ -4,7 +4,7 @@
 ** File description:
 ** Compares two strings
 */
-#include "utils.h"
+#include "utils/utils.h"
 
 int my_strcmp(char *s1, char *s2)
 {

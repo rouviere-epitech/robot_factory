@@ -6,7 +6,7 @@
 */
 #include <unistd.h>
 #include "main.h"
-#include "utils.h"
+#include "utils/utils.h"
 
 status_t my_putstr(char const *str)
 {

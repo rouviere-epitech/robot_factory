@@ -5,7 +5,7 @@
 ** main
 */
 #include "main.h"
-#include "utils.h"
+#include "utils/utils.h"
 
 status_t main(int argc, char **argv)
 {
