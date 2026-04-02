@@ -19,5 +19,8 @@ instruction_type_t get_instruction_type(const char *word)
             return (instruction_type_t)(i - 1);
         i++;
     }
+    if (my_strlen("aff") == my_strlen(word) &&
+        my_strncmp("aff", word, my_strlen(word)) == 0)
+        return INST_PRINT;
     return INST_NONE;
 }
