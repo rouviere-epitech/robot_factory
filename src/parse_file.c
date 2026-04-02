@@ -27,7 +27,7 @@ status_t parse_file(const char *filepath)
         return ERROR;
     }
     close(fd);
-    if (lexer_run(filepath) == ERROR) {
+    if (lexer_run(buffer) == ERROR) {
         free(buffer);
         return ERROR;
     }

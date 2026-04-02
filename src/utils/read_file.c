@@ -6,23 +6,24 @@
 */
 #include <unistd.h>
 #include <stdlib.h>
+#include <sys/stat.h>
 
 char *read_file(int fd)
 {
+    struct stat st;
     char *buffer = NULL;
-    int length = 0;
 
     if (fd == -1)
         return NULL;
-    if (read(fd, &length, sizeof(int)) != sizeof(int))
+    if (fstat(fd, &st) == -1)
         return NULL;
-    buffer = malloc(sizeof(char) * (length + 1));
+    buffer = malloc(sizeof(char) * (st.st_size + 1));
     if (!buffer)
         return NULL;
-    if (read(fd, buffer, length) == -1) {
+    if (read(fd, buffer, st.st_size) == -1) {
         free(buffer);
         return NULL;
     }
-    buffer[length] = '\0';
+    buffer[st.st_size] = '\0';
     return buffer;
 }

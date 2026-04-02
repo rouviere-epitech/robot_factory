@@ -7,9 +7,11 @@
 
 #include "lexer.h"
 #include "utils/array.h"
+#include "utils/utils.h"
 #include <stdlib.h>
 
-token_t *token_create(token_type_t type, char *value)
+token_t *token_create(token_type_t type, instruction_type_t instruction_type,
+    char *value)
 {
     token_t *token = NULL;
 
@@ -19,6 +21,11 @@ token_t *token_create(token_type_t type, char *value)
     if (!token)
         return NULL;
     token->type = type;
-    token->value = value;
+    token->instruction_type = instruction_type;
+    token->value = my_strdup(value);
+    if (!token->value) {
+        free(token);
+        return NULL;
+    }
     return token;
 }
