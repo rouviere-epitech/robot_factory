@@ -45,7 +45,7 @@ status_t lexer_tokenize(lexer_t *lexer, const char *buffer)
         return ERROR;
     while (buffer[i]) {
         if (buffer[i] == '\n') {
-            push_token(lexer, TOK_LINE_END, INST_NONE, "\\n");
+            push_token(lexer, TOK_LINE_BREAK, INST_NONE, "\\n");
             i++;
             continue;
         }

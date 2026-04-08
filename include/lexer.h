@@ -20,7 +20,7 @@ typedef enum token_type_e {
     TOK_INDIRECT_NUMBER, // 42
     TOK_INDIRECT_LABEL,  // :label
     TOK_SEPARATOR,       // ,
-    TOK_LINE_END,         // \n
+    TOK_LINE_BREAK,      // \n
     TOK_EOF
 } token_type_t;
 
