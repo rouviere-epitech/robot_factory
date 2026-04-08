@@ -71,8 +71,11 @@ status_t main(int argc, char **argv)
 {
     if (argc == 2 && my_strcmp(argv[1], "-h") == 0)
         return print_usage();
-    if (argc != 2)
-        return print_usage();
+    if (argc != 2) {
+        if (print_usage() == ERROR)
+            return ERROR;
+        return ERROR;
+    }
     if (robot_factory(argv[1]) == ERROR)
         return ERROR;
     return SUCCESS;
