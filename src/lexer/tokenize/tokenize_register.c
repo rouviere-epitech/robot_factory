@@ -8,7 +8,7 @@
 #include "tokenizer.h"
 #include "utils/array.h"
 #include "lexer.h"
-#include "op.h"
+#include "operation.h"
 
 static status_t create_and_push_token(lexer_t *lexer, char *reg_str)
 {
@@ -41,7 +41,7 @@ status_t tokenize_register(lexer_t *lexer, const char *input,
         len++;
     }
     reg_num = my_atoi(reg_str + 1);
-    if (reg_num < 1 || reg_num > REG_NUMBER)
+    if (reg_num < 1 || reg_num > REG_COUNT)
         return ERROR;
     if (create_and_push_token(lexer, reg_str) == ERROR)
         return ERROR;

@@ -9,7 +9,7 @@
 #include "utils/utils.h"
 #include <stdlib.h>
 #include "main.h"
-#include "op.h"
+#include "operation.h"
 #include "tokenizer.h"
 
 static status_t lexer_next_token(lexer_t *lexer, const char *buffer,
