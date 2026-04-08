@@ -14,13 +14,13 @@
 typedef void (*array_element_destroy_t)(void *element);
 
 typedef struct array_s {
-    int count;
-    int capacity;
+    size_t count;
+    size_t capacity;
     void **data;
     array_element_destroy_t destroy_element;
 } array_t;
 
-int format_array_index(array_t *array, int index, int allow_overflow);
+size_t format_array_index(array_t *array, int index, int allow_overflow);
 
 array_t *array_create(array_element_destroy_t destroy_element);
 status_t array_insert(array_t *array, int index, void *element);

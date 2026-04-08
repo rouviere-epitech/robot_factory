@@ -21,7 +21,7 @@ array_t *array_create(array_element_destroy_t destroy_element)
         free(array);
         return NULL;
     }
-    for (int i = 0; i < array->capacity; i++)
+    for (size_t i = 0; i < array->capacity; i++)
         array->data[i] = NULL;
     return array;
 }

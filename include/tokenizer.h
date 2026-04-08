@@ -7,9 +7,7 @@
 
 #ifndef TOKENIZER_H_
     #define TOKENIZER_H_
-
     #include "lexer.h"
-    #include "utils/utils.h"
 
 char *read_word(const char *input, size_t *index);
 status_t tokenize_separator(lexer_t *lexer, const char *input, size_t *index);

@@ -4,16 +4,13 @@
 ** File description:
 ** lexer_tokenize
 */
-
-#include "lexer.h"
-#include "utils/utils.h"
 #include <stdlib.h>
+#include "lexer.h"
 #include "main.h"
-#include "operation.h"
 #include "tokenizer.h"
 
-static status_t lexer_next_token(lexer_t *lexer, const char *buffer,
-    size_t *index)
+static status_t
+lexer_next_token(lexer_t *lexer, const char *buffer, size_t *index)
 {
     if (!lexer || !buffer || !index)
         return ERROR;

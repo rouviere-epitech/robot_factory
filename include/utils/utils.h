@@ -10,7 +10,7 @@
 
 size_t my_strlen(const char *str);
 int my_putstr(const char *str);
-int my_strcmp(char *s1, char *s2);
+int my_strcmp(const char *s1, const char *s2);
 int open_file(const char *filename);
 char *read_file(int fd);
 int my_atoi(const char *str);
