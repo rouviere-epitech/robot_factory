@@ -35,7 +35,7 @@ typedef char args_type_t;
 typedef struct op_s {
     char *name;
     size_t arg_count;
-    args_type_t type[MAX_ARG_COUNT];
+    args_type_t arg_types[MAX_ARG_COUNT];
     char code;
     int nbr_cycles;
 } op_t;
