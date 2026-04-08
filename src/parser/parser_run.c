@@ -14,10 +14,8 @@ status_t parser_run(parser_t *parser)
 
     if (!parser)
         return ERROR;
-    while (true) {
-        token = parser_get_token(parser);
-        if (!token)
-            return ERROR;
+    token = parser_get_token(parser);
+    while (token && token->type != TOK_EOF) {
         if (token->type == TOK_EOF)
             return SUCCESS;
         if (parse_line(parser) == ERROR)
@@ -26,6 +24,7 @@ status_t parser_run(parser_t *parser)
         if (token && token->type != TOK_LINE_BREAK && token->type != TOK_EOF)
             return ERROR;
         parser->cursor++;
+        token = parser_get_token(parser);
     }
-    return SUCCESS;
+    return token ? SUCCESS : ERROR;
 }

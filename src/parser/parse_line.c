@@ -12,8 +12,6 @@
 #include "utils/array.h"
 #include "utils/utils.h"
 
-status_t parse_line(parser_t *parser);
-
 static status_t parse_header(parser_t *parser)
 {
     block_t *block = block_create(BLOCK_HEADER);
@@ -21,16 +19,9 @@ static status_t parse_header(parser_t *parser)
 
     if (!block)
         return ERROR;
-    if (token->type == TOK_NAME)
-        block->name = my_strdup("name");
-    if (token->type == TOK_COMMENT)
-        block->name = my_strdup("comment");
-    if (!block->name) {
-        block_destroy(block);
-        return ERROR;
-    }
+    block->name = my_strdup(token->type == TOK_NAME ? "name" : "comment");
     block->value = my_strdup(token->value);
-    if (!block->value) {
+    if (!block->name || !block->value) {
         block_destroy(block);
         return ERROR;
     }

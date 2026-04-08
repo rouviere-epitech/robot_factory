@@ -4,33 +4,21 @@
 ** File description:
 ** parse_file
 */
-
+#include <unistd.h>
 #include "main.h"
 #include "utils/utils.h"
-#include "lexer.h"
-#include <unistd.h>
-#include <stdlib.h>
 
-status_t parse_file(const char *filepath)
+char *get_file_content(const char *filepath)
 {
     int fd = -1;
     char *buffer = NULL;
 
     if (!filepath)
-        return ERROR;
+        return NULL;
     fd = open_file(filepath);
     if (fd == -1)
-        return ERROR;
+        return NULL;
     buffer = read_file(fd);
-    if (!buffer) {
-        close(fd);
-        return ERROR;
-    }
     close(fd);
-    if (lexer_run(buffer) == ERROR) {
-        free(buffer);
-        return ERROR;
-    }
-    free(buffer);
-    return SUCCESS;
+    return buffer;
 }

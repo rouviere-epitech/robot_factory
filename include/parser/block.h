@@ -4,8 +4,8 @@
 ** File description:
 ** block struct and related functions
 */
-#ifndef block_H
-    #define block_H
+#ifndef BLOCK_H
+    #define BLOCK_H
     #include <stddef.h>
     #include "parser/instruction.h"
 
@@ -25,4 +25,4 @@ typedef struct block_s {
 block_t *block_create(block_type_t type);
 void block_destroy(block_t *block);
 
-#endif /* block_H */
+#endif /* BLOCK_H */

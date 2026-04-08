@@ -17,9 +17,9 @@ parser_t *parser_create(lexer_t *lexer)
     if (!parser)
         return NULL;
     parser->cursor = 0;
-    parser->tokens = lexer->tokens;
+    parser->lexer = lexer;
     parser->blocks = array_create((array_element_destroy_t)block_destroy);
-    if (!parser->blocks) {
+    if (!parser->blocks || !parser->lexer) {
         parser_destroy(parser);
         return NULL;
     }

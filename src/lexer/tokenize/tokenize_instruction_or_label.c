@@ -4,15 +4,13 @@
 ** File description:
 ** tokenize_instruction_or_label
 */
-
-#include "tokenizer.h"
-#include "main.h"
-#include "lexer.h"
-#include "operation.h"
 #include <stdlib.h>
+#include "lexer.h"
+#include "main.h"
+#include "tokenizer.h"
 
-static status_t create_and_push_inst(lexer_t *lexer, char *word,
-    instruction_type_t inst, status_t status)
+static status_t
+create_and_push_inst(lexer_t *lexer, char *word, status_t status)
 {
     instruction_type_t instruction_type = INST_NONE;
 
@@ -21,16 +19,15 @@ static status_t create_and_push_inst(lexer_t *lexer, char *word,
         free(word);
         return ERROR;
     }
-    status = push_token(lexer, TOK_INSTRUCTION, inst, word);
+    status = push_token(lexer, TOK_INSTRUCTION, instruction_type, word);
     free(word);
     return status;
 }
 
-status_t tokenize_instruction_or_label(lexer_t *lexer,
-    const char *input, size_t *index)
+status_t
+tokenize_instruction_or_label(lexer_t *lexer, const char *input, size_t *index)
 {
     char *word = NULL;
-    instruction_type_t inst = INST_NONE;
     status_t status = ERROR;
 
     if (!lexer || !input || !index)
@@ -44,5 +41,5 @@ status_t tokenize_instruction_or_label(lexer_t *lexer,
         free(word);
         return status;
     }
-    return create_and_push_inst(lexer, word, inst, status);
+    return create_and_push_inst(lexer, word, status);
 }

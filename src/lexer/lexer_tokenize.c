@@ -36,9 +36,8 @@ lexer_next_token(lexer_t *lexer, const char *buffer, size_t *index)
 status_t lexer_tokenize(lexer_t *lexer, const char *buffer)
 {
     size_t i = 0;
-    int status = SUCCESS;
 
-    if (!lexer || !lexer->input || !lexer->tokens || !buffer)
+    if (!lexer || !lexer->tokens || !buffer)
         return ERROR;
     while (buffer[i]) {
         if (buffer[i] == '\n') {
@@ -49,9 +48,9 @@ status_t lexer_tokenize(lexer_t *lexer, const char *buffer)
         skip_whitespace(buffer, &i);
         if (buffer[i] == '\0')
             break;
-        status = lexer_next_token(lexer, buffer, &i);
-        if (status == ERROR)
+        if (lexer_next_token(lexer, buffer, &i) == ERROR)
             return ERROR;
     }
+    push_token(lexer, TOK_EOF, INST_NONE, "");
     return SUCCESS;
 }

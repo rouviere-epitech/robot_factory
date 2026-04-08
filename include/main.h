@@ -12,6 +12,6 @@
 typedef int status_t;
 
 status_t print_usage(void);
-status_t parse_file(const char *filepath);
+char *get_file_content(const char *filepath);
 
 #endif /* !MAIN_H_ */

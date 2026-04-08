@@ -9,7 +9,7 @@
 
 token_t *parser_get_token(parser_t *parser)
 {
-    if (!parser || parser->cursor >= parser->tokens->count)
+    if (!parser || parser->cursor >= parser->lexer->tokens->count)
         return NULL;
-    return parser->tokens->data[parser->cursor];
+    return parser->lexer->tokens->data[parser->cursor];
 }

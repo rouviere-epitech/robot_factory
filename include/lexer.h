@@ -51,7 +51,6 @@ typedef struct token_s {
 } token_t;
 
 typedef struct lexer_s {
-    char *input;
     array_t *tokens;
     size_t pos;
 } lexer_t;
@@ -60,10 +59,9 @@ token_t *token_create(token_type_t type, instruction_type_t instruction_type,
     char *value);
 void token_destroy(token_t *token);
 
-lexer_t *lexer_create(const char *input);
+lexer_t *lexer_create(void);
 void lexer_destroy(lexer_t *lexer);
 
-status_t lexer_run(const char *buffer);
 status_t lexer_tokenize(lexer_t *lexer, const char *buffer);
 
 #endif /* !LEXER_H_ */

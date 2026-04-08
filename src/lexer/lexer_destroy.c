@@ -13,7 +13,6 @@ void lexer_destroy(lexer_t *lexer)
 {
     if (!lexer)
         return;
-    free(lexer->input);
     array_destroy(lexer->tokens, true);
     free(lexer);
 }
