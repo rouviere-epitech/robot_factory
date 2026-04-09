@@ -4,7 +4,6 @@
 ** File description:
 ** Runs the assembler, writing the assembled bytecode to the output file
 */
-#include <stdio.h>
 #include <stdlib.h>
 #include "assembler/assembler.h"
 #include "parser/block.h"

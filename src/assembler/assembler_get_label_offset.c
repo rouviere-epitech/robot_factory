@@ -4,7 +4,6 @@
 ** File description:
 ** Get the byte offset for a label in the assembled code
 */
-#include <stdio.h>
 #include <unistd.h>
 #include "assembler/assembler.h"
 #include "assembler/label_offset.h"

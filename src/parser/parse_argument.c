@@ -67,20 +67,18 @@ status_t parse_argument(parser_t *parser, block_t *block, op_t *op, size_t i)
 {
     token_t *token = parser_get_token(parser);
 
-    if (!token || is_valid_arg_type(token->type, op->arg_types[i]) == false) {
-        block_destroy(block);
+    if (!token || is_valid_arg_type(token->type, op->arg_types[i]) == false)
         return ERROR;
-    }
     block->instruction->args[i].type = get_arg_type(token->type);
     block->instruction->args[i].value = get_arg_value(parser, token);
     block->instruction->args[i].is_label = is_arg_label(token->type);
     parser->cursor++;
     token = parser_get_token(parser);
-    if (i < op->arg_count - 1 && (!token || token->type != TOK_SEPARATOR)) {
-        block_destroy(block);
-        return ERROR;
+    if (i < op->arg_count - 1) {
+        if (!token || token->type != TOK_SEPARATOR)
+            return ERROR;
+        if (i < op->arg_count - 1)
+            parser->cursor++;
     }
-    if (i < op->arg_count - 1)
-        parser->cursor++;
     return SUCCESS;
 }

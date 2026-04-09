@@ -5,7 +5,6 @@
 ** Parses a line of assembly code and creates an instruction instance
 */
 #include <stdbool.h>
-#include <stdio.h>
 #include "lexer.h"
 #include "main.h"
 #include "parser/block.h"

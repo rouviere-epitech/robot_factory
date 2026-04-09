@@ -25,10 +25,8 @@ static op_t *get_op_by_instruction_type(instruction_type_t type)
 static status_t fill_instruction(parser_t *parser, block_t *block, op_t *op)
 {
     block->instruction = instruction_create(op);
-    if (!block->instruction) {
-        block_destroy(block);
+    if (!block->instruction)
         return ERROR;
-    }
     for (size_t i = 0; i < op->arg_count; i++) {
         if (parse_argument(parser, block, op, i) == ERROR)
             return ERROR;

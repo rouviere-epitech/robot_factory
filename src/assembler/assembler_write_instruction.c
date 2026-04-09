@@ -4,7 +4,6 @@
 ** File description:
 ** Writes an instruction to the output file in the correct bytecode format
 */
-#include <stdio.h>
 #include <unistd.h>
 #include "assembler/assembler.h"
 

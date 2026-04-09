@@ -4,7 +4,6 @@
 ** File description:
 ** Calculates the byte offsets for all labels in the assembler
 */
-#include <stdio.h>
 #include <unistd.h>
 #include "assembler/assembler.h"
 #include "parser/instruction.h"
