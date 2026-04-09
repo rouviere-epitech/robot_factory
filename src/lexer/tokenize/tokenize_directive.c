@@ -5,14 +5,14 @@
 ** tokenize_directive
 */
 
+#include <stdlib.h>
+#include "lexer.h"
+#include "main.h"
 #include "tokenizer.h"
 #include "utils/array.h"
-#include "lexer.h"
-#include <stdlib.h>
-#include "main.h"
 
-static status_t create_and_push_token(lexer_t *lexer, token_type_t type,
-    char *value)
+static status_t
+create_and_push_token(lexer_t *lexer, token_type_t type, char *value)
 {
     token_t *token = NULL;
 
@@ -28,11 +28,11 @@ static status_t create_and_push_token(lexer_t *lexer, token_type_t type,
     return SUCCESS;
 }
 
-status_t tokenize_directive(lexer_t *lexer, const char *input,
-    size_t *index)
+status_t tokenize_directive(lexer_t *lexer, const char *input, size_t *index)
 {
     token_type_t type = TOK_EOF;
     char *value = NULL;
+    status_t status = SUCCESS;
 
     if (!lexer || !input || !index || input[*index] != '.')
         return ERROR;
@@ -44,5 +44,7 @@ status_t tokenize_directive(lexer_t *lexer, const char *input,
     value = read_quoted_string(input, index);
     if (!value)
         return ERROR;
-    return create_and_push_token(lexer, type, value);
+    status = create_and_push_token(lexer, type, value);
+    free(value);
+    return status;
 }
