@@ -33,6 +33,7 @@ status_t tokenize_indirect(lexer_t *lexer, const char *input,
 {
     char *value = NULL;
     token_type_t type = TOK_INDIRECT_NUMBER;
+    status_t status = SUCCESS;
 
     if (!lexer || !input || !index)
         return ERROR;
@@ -43,5 +44,7 @@ status_t tokenize_indirect(lexer_t *lexer, const char *input,
     value = read_word(input, index);
     if (!value)
         return ERROR;
-    return create_and_push_token(lexer, type, value);
+    status = create_and_push_token(lexer, type, value);
+    free(value);
+    return status;
 }
