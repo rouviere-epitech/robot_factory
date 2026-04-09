@@ -68,9 +68,6 @@ status_t assembler_run(assembler_t *assembler)
     if (assembler_write_magic(assembler) == ERROR)
         return ERROR;
     for (size_t i = 0; i < assembler->parser->blocks->count; i++) {
-        printf("Assembling block %zu/%zu\r",
-            i + 1,
-            assembler->parser->blocks->count);
         block = assembler->parser->blocks->data[i];
         if (assembler_write_block(assembler, block) == ERROR)
             return ERROR;

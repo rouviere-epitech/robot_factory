@@ -27,7 +27,6 @@ register_label_offset(assembler_t *assembler, size_t label_id, size_t offset)
 
     if (!assembler || !assembler->label_offsets)
         return ERROR;
-    printf("Registering label ID %zu with offset %zu\n", label_id, offset);
     label_offset = label_offset_create(label_id, offset);
     if (!label_offset)
         return ERROR;
@@ -48,7 +47,6 @@ status_t assembler_calculate_offsets(assembler_t *assembler)
         return ERROR;
     for (size_t i = 0; i < assembler->parser->blocks->count; i++) {
         block = assembler->parser->blocks->data[i];
-        printf("Processing block %zu: type %d\n", i, block->type);
         if (block->type == BLOCK_INSTRUCTION) {
             instruction_size = get_instruction_size(block->instruction);
             offset += instruction_size;

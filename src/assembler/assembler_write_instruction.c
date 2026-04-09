@@ -51,11 +51,6 @@ status_t assembler_write_instruction(assembler_t *assembler,
     for (size_t i = 0; i < inst->op->arg_count; i++) {
         arg_size = get_instruction_arg_size(inst, i);
         arg_value = get_arg_value(assembler, inst, i);
-        printf("Writing arg %zu: type=%u, value=%d, size=%zu\n",
-            i,
-            inst->args[i].type,
-            arg_value,
-            arg_size);
         if (assembler_write_int(assembler, arg_value, arg_size) == ERROR)
             return ERROR;
     }

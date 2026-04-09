@@ -20,6 +20,5 @@ size_t assembler_get_label_offset(assembler_t *assembler, size_t label_id)
         if (label_offset->label_id == label_id)
             return label_offset->offset - assembler->inst_offset;
     }
-    printf("Error: Label with ID %zu not found\n", label_id);
     return 0;
 }
