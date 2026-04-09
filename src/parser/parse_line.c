@@ -12,6 +12,15 @@
 #include "utils/array.h"
 #include "utils/utils.h"
 
+static bool is_valid_header(parser_t *parser, token_t *token)
+{
+    if (token->type == TOK_NAME)
+        return parser->blocks->count == 0;
+    if (token->type == TOK_COMMENT)
+        return parser->blocks->count == 1;
+    return false;
+}
+
 static status_t parse_header(parser_t *parser)
 {
     token_t *token = parser_get_token(parser);
@@ -21,7 +30,7 @@ static status_t parse_header(parser_t *parser)
     if (!block)
         return ERROR;
     block->value = my_strdup(token->value);
-    if (!block->value) {
+    if (!block->value || !is_valid_header(parser, token)) {
         block_destroy(block);
         return ERROR;
     }
