@@ -27,19 +27,21 @@ static char *get_target_filename(const char *filename)
 
 static status_t handle_parser(const char *filename, parser_t *parser)
 {
-    int fd =
-        open(get_target_filename(filename), O_CREAT | O_WRONLY | O_TRUNC, 0644);
+    char *target = get_target_filename(filename);
+    int fd = open(target, O_CREAT | O_WRONLY | O_TRUNC, 0644);
     assembler_t *assembler = assembler_create(parser, fd);
     status_t result = SUCCESS;
 
-    if (fd == -1 || !assembler) {
+    if (!target || fd == -1 || !assembler) {
         close(fd);
         assembler_destroy(assembler);
+        free(target);
         return ERROR;
     }
     result = assembler_run(assembler);
     close(fd);
     assembler_destroy(assembler);
+    free(target);
     return result;
 }
 

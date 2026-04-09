@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include "lexer.h"
 #include "parser/block.h"
+#include "parser/label.h"
 #include "parser/parser.h"
 #include "utils/array.h"
 
@@ -23,7 +24,7 @@ parser_t *parser_create(lexer_t *lexer)
         parser_destroy(parser);
         return NULL;
     }
-    parser->labels = array_create(NULL);
+    parser->labels = array_create((array_element_destroy_t)label_destroy);
     if (!parser->labels) {
         parser_destroy(parser);
         return NULL;
