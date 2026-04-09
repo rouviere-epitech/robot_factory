@@ -11,8 +11,6 @@ void block_destroy(block_t *block)
 {
     if (!block)
         return;
-    if (block->name)
-        free(block->name);
     if (block->value)
         free(block->value);
     if (block->instruction)

@@ -14,8 +14,8 @@ block_t *block_create(block_type_t type)
     if (!block)
         return NULL;
     block->type = type;
-    block->name = NULL;
     block->value = NULL;
     block->instruction = NULL;
+    block->label = NULL;
     return block;
 }

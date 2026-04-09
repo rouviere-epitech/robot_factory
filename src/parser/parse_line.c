@@ -5,6 +5,7 @@
 ** Parses a line of assembly code and creates an instruction instance
 */
 #include <stdbool.h>
+#include <stdio.h>
 #include "lexer.h"
 #include "main.h"
 #include "parser/block.h"
@@ -14,14 +15,14 @@
 
 static status_t parse_header(parser_t *parser)
 {
-    block_t *block = block_create(BLOCK_HEADER);
     token_t *token = parser_get_token(parser);
+    block_t *block =
+        block_create(token->type == TOK_NAME ? BLOCK_NAME : BLOCK_COMMENT);
 
     if (!block)
         return ERROR;
-    block->name = my_strdup(token->type == TOK_NAME ? "name" : "comment");
     block->value = my_strdup(token->value);
-    if (!block->name || !block->value) {
+    if (!block->value) {
         block_destroy(block);
         return ERROR;
     }
@@ -35,12 +36,17 @@ static status_t parse_header(parser_t *parser)
 
 static status_t parse_label_def(parser_t *parser)
 {
+    token_t *token = parser_get_token(parser);
     block_t *block = block_create(BLOCK_LABEL);
 
     if (!block)
         return ERROR;
-    block->name = my_strdup(parser_get_token(parser)->value);
-    if (!block->name || array_push(parser->blocks, block) == ERROR) {
+    block->label = parser_get_label(parser, token->value);
+    if (!block->label) {
+        block_destroy(block);
+        return ERROR;
+    }
+    if (array_push(parser->blocks, block) == ERROR) {
         block_destroy(block);
         return ERROR;
     }

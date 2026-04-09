@@ -5,19 +5,45 @@
 ** main
 */
 #include "main.h"
+#include <fcntl.h>
 #include <stdlib.h>
+#include <unistd.h>
+#include "assembler/assembler.h"
 #include "lexer.h"
 #include "parser/parser.h"
 #include "utils/utils.h"
 
-static status_t handle_parser(parser_t *parser)
+static char *get_target_filename(const char *filename)
 {
-    if (!parser)
-        return ERROR;
-    return SUCCESS;
+    size_t len = my_strlen(filename);
+    char *target_filename = malloc(len + 5);
+
+    if (!target_filename)
+        return NULL;
+    my_strcpy(target_filename, filename);
+    my_strcpy(target_filename + len - 2, ".cor");
+    return target_filename;
 }
 
-static status_t handle_lexer(lexer_t *lexer)
+static status_t handle_parser(const char *filename, parser_t *parser)
+{
+    int fd =
+        open(get_target_filename(filename), O_CREAT | O_WRONLY | O_TRUNC, 0644);
+    assembler_t *assembler = assembler_create(parser, fd);
+    status_t result = SUCCESS;
+
+    if (fd == -1 || !assembler) {
+        close(fd);
+        assembler_destroy(assembler);
+        return ERROR;
+    }
+    result = assembler_run(assembler);
+    close(fd);
+    assembler_destroy(assembler);
+    return result;
+}
+
+static status_t handle_lexer(const char *filename, lexer_t *lexer)
 {
     parser_t *parser = parser_create(lexer);
 
@@ -27,7 +53,7 @@ static status_t handle_lexer(lexer_t *lexer)
         parser_destroy(parser);
         return ERROR;
     }
-    if (handle_parser(parser) == ERROR) {
+    if (handle_parser(filename, parser) == ERROR) {
         parser_destroy(parser);
         return ERROR;
     }
@@ -35,7 +61,8 @@ static status_t handle_lexer(lexer_t *lexer)
     return SUCCESS;
 }
 
-static status_t handle_file_content(const char *file_content)
+static status_t handle_file_content(const char *filename,
+    const char *file_content)
 {
     lexer_t *lexer = lexer_create();
 
@@ -45,7 +72,7 @@ static status_t handle_file_content(const char *file_content)
         lexer_destroy(lexer);
         return ERROR;
     }
-    if (handle_lexer(lexer) == ERROR) {
+    if (handle_lexer(filename, lexer) == ERROR) {
         lexer_destroy(lexer);
         return ERROR;
     }
@@ -59,7 +86,7 @@ static status_t robot_factory(const char *filename)
 
     if (!file_content)
         return ERROR;
-    if (handle_file_content(file_content) == ERROR) {
+    if (handle_file_content(filename, file_content) == ERROR) {
         free(file_content);
         return ERROR;
     }

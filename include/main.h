@@ -10,6 +10,7 @@
     #define SUCCESS 0
 
 typedef int status_t;
+typedef unsigned char byte_t;
 
 status_t print_usage(void);
 char *get_file_content(const char *filepath);

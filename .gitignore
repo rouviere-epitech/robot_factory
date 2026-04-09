@@ -1,6 +1,7 @@
 *.a
 *.o
 robot-factory
-/champions
+champions
 lib/
 compile_commands.json
+.cache/

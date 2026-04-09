@@ -10,7 +10,6 @@
     #include <stdbool.h>
     #include "operation.h"
     #include "main.h"
-    #define MAX_ARG_SIZE DIR_SIZE
 
 typedef struct arg_data_s {
     byte_t type;
@@ -21,7 +20,6 @@ typedef struct arg_data_s {
 typedef struct instruction_s {
     op_t *op;
     arg_data_t args[MAX_ARG_COUNT];
-    size_t arg_count;
 } instruction_t;
 
 instruction_t *instruction_create(op_t *op);

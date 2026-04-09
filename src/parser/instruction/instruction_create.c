@@ -14,7 +14,6 @@ instruction_t *instruction_create(op_t *op)
     if (!inst)
         return NULL;
     inst->op = op;
-    inst->arg_count = 0;
     for (size_t i = 0; i < MAX_ARG_COUNT; i++) {
         inst->args[i].type = 0;
         inst->args[i].value = 0;
